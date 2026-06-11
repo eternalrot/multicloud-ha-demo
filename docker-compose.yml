@@ -1,0 +1,44 @@
+services:
+  postgres-service:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: demo_user
+      POSTGRES_PASSWORD: demo_password
+      POSTGRES_DB: demo_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U demo_user -d demo_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend-service:
+    build:
+      context: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://demo_user:demo_password@postgres-service:5432/demo_db
+      POD_NAME: docker-backend
+      NODE_NAME: docker-host
+      POD_NAMESPACE: docker-compose
+      CLOUD_PROVIDER: local-docker
+      CLOUD_REGION: local
+      APP_VERSION: 1.0.0
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres-service:
+        condition: service_healthy
+
+  frontend-service:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend-service
+
+volumes:
+  postgres-data:

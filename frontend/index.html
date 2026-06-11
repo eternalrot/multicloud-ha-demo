@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multicloud HA Demo</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Kubernetes · FastAPI · PostgreSQL</p>
+          <h1>Multicloud High Availability Demo</h1>
+          <p class="subtitle">
+            A small demo showing how multiple stateless backend replicas can serve traffic and write request logs into a shared PostgreSQL database.
+          </p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <div class="card-header">
+            <h2>Send request</h2>
+            <span id="api-status" class="badge">idle</span>
+          </div>
+
+          <p class="muted">
+            Click the button several times. In Kubernetes, requests should be handled by different backend pods.
+          </p>
+
+          <div class="actions">
+            <button id="send-request-btn">Send request</button>
+            <button id="refresh-btn" class="secondary">Refresh logs</button>
+            <button id="clear-btn" class="danger">Clear logs</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Current backend pod</h2>
+            <span id="db-status" class="badge">checking</span>
+          </div>
+
+          <dl class="details">
+            <div>
+              <dt>Pod</dt>
+              <dd id="pod-name">—</dd>
+            </div>
+            <div>
+              <dt>Instance ID</dt>
+              <dd id="instance-id">—</dd>
+            </div>
+            <div>
+              <dt>Node</dt>
+              <dd id="node-name">—</dd>
+            </div>
+            <div>
+              <dt>Cloud</dt>
+              <dd id="cloud-info">—</dd>
+            </div>
+            <div>
+              <dt>Database write</dt>
+              <dd id="database-write">—</dd>
+            </div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="card full-width">
+        <div class="card-header">
+          <h2>Recent requests stored in PostgreSQL</h2>
+          <span id="row-count" class="badge">0 rows</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Time</th>
+                <th>Pod</th>
+                <th>Instance ID</th>
+                <th>Cloud</th>
+                <th>Node</th>
+              </tr>
+            </thead>
+            <tbody id="requests-table-body">
+              <tr>
+                <td colspan="6" class="empty">No requests yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card full-width architecture">
+        <h2>Demo architecture</h2>
+        <pre>Browser → Frontend Service → Frontend Pod → Backend Service → Backend Pods x3 → PostgreSQL Service → PostgreSQL Pod + PersistentVolume</pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
